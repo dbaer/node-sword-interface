@@ -24,16 +24,21 @@ describe('NodeSwordInterface', () => {
   beforeAll(async () => {
     nsi = new NodeSwordInterface();
 
-    kjv = nsi.getLocalModule('KJV');
+    let kjv = nsi.getLocalModule('KJV');
 
     if (!kjv) {
+      if (!nsi.repositoryConfigExisting()) {
+        console.log('No repository config found, updating ...');
+        await nsi.updateRepositoryConfig();
+      }
+
       console.log('KJV module not found, installing ...');
       await nsi.installModule('CrossWire', 'KJV');
       kjv = nsi.getLocalModule('KJV');
     }
 
     expect(kjv).toBeDefined();
-  }, 60000);
+  }, 120000);
 
   test('should initialize NodeSwordInterface instance', () => {
     expect(nsi).toBeDefined();
