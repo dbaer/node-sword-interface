@@ -134,7 +134,7 @@ else
   fi
 fi
 
-make -j8 sword_static
+cmake --build . --target sword_static -j 8
 
 # For iOS: remove SWORD's bundled minizip objects from libsword.a to avoid
 # duplicate symbols when -all_load is used in the dylib link step.

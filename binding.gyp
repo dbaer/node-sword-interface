@@ -36,7 +36,7 @@
                     }
                 ]
             }],
-            [ "OS == 'linux'", {
+            [ 'OS in "linux freebsd"', {
                 'actions': [
                     {
                         'action_name': 'build_sword',
@@ -132,7 +132,7 @@
                   "PRODUCT_TYPE": "com.apple.product-type.framework"
                 }
             }],
-            ["OS=='linux'", {
+            ['OS in "linux freebsd"', {
                 'include_dirs': [
                     "<(module_root_dir)/src/sword_backend",
                     "<(module_root_dir)/src/lib",

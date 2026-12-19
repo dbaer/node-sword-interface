@@ -1130,7 +1130,7 @@ Napi::Value NodeSwordInterface::getSwordVersion(const Napi::CallbackInfo& info)
 
 #if defined(__ANDROID__)
     string version = "1.9.0-2026-10-31";
-#elif defined(__linux__) || defined(__APPLE__)
+#elif defined(__linux__) || defined(__FreeBSD__) || defined(__APPLE__)
     string version = "1.9.0-2026-10-31";
 #elif _WIN32
     string version = "1.9.0-2026-10-31";

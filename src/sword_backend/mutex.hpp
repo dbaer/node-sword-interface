@@ -19,14 +19,14 @@
 #ifndef _MUTEX
 #define _MUTEX
 
-#if defined(__linux__) || defined(__APPLE__)
+#if defined(__linux__) || defined(__FreeBSD__) || defined(__APPLE__)
     #include <mutex>
 #elif _WIN32
     #include <windows.h>
     #include <process.h>
 #endif
 
-#if defined(__linux__) || defined(__APPLE__)
+#if defined(__linux__) || defined(__FreeBSD__) || defined(__APPLE__)
     #define MUTEX std::mutex
 #elif _WIN32
     #define MUTEX HANDLE

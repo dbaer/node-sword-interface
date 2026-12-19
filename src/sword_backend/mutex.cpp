@@ -26,7 +26,7 @@ Mutex::~Mutex() {
 
 bool Mutex::init()
 {
-    #if defined(__linux__) || defined(__APPLE__)
+    #if defined(__linux__) || defined(__FreeBSD__) || defined(__APPLE__)
         return true;
     #elif _WIN32
         this->_mutex = CreateMutex(0, FALSE, 0);
@@ -38,7 +38,7 @@ bool Mutex::init()
 
 bool Mutex::lock()
 {
-    #if defined(__linux__) || defined(__APPLE__)
+    #if defined(__linux__) || defined(__FreeBSD__) || defined(__APPLE__)
         return this->_mutex.try_lock();
     #elif _WIN32
         return (WaitForSingleObject(&(this->_mutex), INFINITE) == WAIT_FAILED ? false : true);
@@ -49,7 +49,7 @@ bool Mutex::lock()
 
 bool Mutex::unlock()
 {
-    #if defined(__linux__) || defined(__APPLE__)
+    #if defined(__linux__) || defined(__FreeBSD__) || defined(__APPLE__)
         this->_mutex.unlock();
         return true;
     #elif _WIN32

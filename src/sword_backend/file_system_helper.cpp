@@ -16,7 +16,7 @@
    along with node-sword-interface. See the file COPYING.
    If not, see <http://www.gnu.org/licenses/>. */
 
-#if defined(__linux__) || defined(__APPLE__) || defined(__ANDROID__)
+#if defined(__linux__) || defined(__FreeBSD__) || defined(__APPLE__) || defined(__ANDROID__)
 
 #include <sys/types.h>
 #include <sys/stat.h>
@@ -76,7 +76,7 @@ void FileSystemHelper::createBasicDirectories()
     int ret = 0;
 
 #ifndef __ANDROID__
-    #if defined(__linux__) || defined(__APPLE__)
+    #if defined(__linux__) || defined(__FreeBSD__) || defined(__APPLE__)
         // On Unix we fix the situation with two different InstallMgr directories (installMgr and InstallMgr)
         // This does not work on Windows or Android, because there we deal with case-insensitive filesystems
 
@@ -129,7 +129,7 @@ string FileSystemHelper::getSwordConfPath()
 }
 
 #ifndef __ANDROID__
-#if defined(__linux__) || defined(__APPLE__)
+#if defined(__linux__) || defined(__FreeBSD__) || defined(__APPLE__)
 
 string FileSystemHelper::getOldInstallMgrDir()
 {
@@ -185,7 +185,7 @@ string FileSystemHelper::getUserSwordDir()
 
 #if defined(__ANDROID__)
     swordDir << "sword";
-#elif defined(__linux__) || defined(__APPLE__)
+#elif defined(__linux__) || defined(__FreeBSD__) || defined(__APPLE__)
     swordDir << ".sword";
 #elif _WIN32
     swordDir << "sword";
@@ -199,7 +199,7 @@ string FileSystemHelper::getSystemSwordDir()
     stringstream swordDir;
     swordDir << this->getSystemDir() << this->getPathSeparator();
 
-#if defined(__linux__) || defined(__APPLE__) || defined(__ANDROID__)
+#if defined(__linux__) || defined(__FreeBSD__) || defined(__APPLE__) || defined(__ANDROID__)
     swordDir << this->getPathSeparator() << "sword" << this->getPathSeparator();
 #elif _WIN32
     swordDir << "Application Data" << this->getPathSeparator() << "sword" << this->getPathSeparator();
@@ -244,7 +244,7 @@ bool FileSystemHelper::fileExists(string fileName)
 {
     bool exists = false;
 
-#if defined(__linux__) || defined(__APPLE__) || defined(__ANDROID__)
+#if defined(__linux__) || defined(__FreeBSD__) || defined(__APPLE__) || defined(__ANDROID__)
     if (access(fileName.c_str(), F_OK) != -1 ) {
 #elif _WIN32
     wstring wFileName = this->convertUtf8StringToUtf16(fileName);
@@ -259,7 +259,7 @@ bool FileSystemHelper::fileExists(string fileName)
 
 int FileSystemHelper::makeDirectory(string dirName)
 {
-#if defined(__linux__) || defined(__APPLE__) || defined(__ANDROID__)
+#if defined(__linux__) || defined(__FreeBSD__) || defined(__APPLE__) || defined(__ANDROID__)
     return mkdir(dirName.c_str(), 0700);
 #elif _WIN32
     wstring wDirName = this->convertUtf8StringToUtf16(dirName);
@@ -280,7 +280,7 @@ int FileSystemHelper::renameFile(string oldFileName, string newFileName)
 
 string FileSystemHelper::getPathSeparator()
 {
-#if defined(__linux__) || defined(__APPLE__) || defined(__ANDROID__)
+#if defined(__linux__) || defined(__FreeBSD__) || defined(__APPLE__) || defined(__ANDROID__)
     string pathSeparator = "/";
 #elif _WIN32
     string pathSeparator = "\\";
@@ -296,7 +296,7 @@ string FileSystemHelper::getUserDir()
 
         #if defined(__ANDROID__)
             userDir = "/sdcard/Documents";
-        #elif defined(__linux__) || defined(__APPLE__)
+        #elif defined(__linux__) || defined(__FreeBSD__) || defined(__APPLE__)
             userDir = string(getenv("HOME"));
         #elif _WIN32
             wstring wUserDir = wstring(_wgetenv(L"APPDATA"));
@@ -312,7 +312,7 @@ string FileSystemHelper::getUserDir()
 
 string FileSystemHelper::getSystemDir()
 {
-#if defined(__linux__) || defined(__APPLE__)
+#if defined(__linux__) || defined(__FreeBSD__) || defined(__APPLE__)
     string systemDir = "/usr/share";
 #elif _WIN32
     string systemDir = string(getenv("AllUsersProfile"));
@@ -324,7 +324,7 @@ vector<string> FileSystemHelper::getFilesInDir(string dirName)
 {
     vector<string> files;
 
-#if defined(__linux__) || defined(__ANDROID__) || defined(__APPLE__)
+#if defined(__linux__) || defined(__FreeBSD__) || defined(__ANDROID__) || defined(__APPLE__)
     DIR *dir;
     struct dirent *ent;
 
@@ -374,7 +374,7 @@ vector<string> FileSystemHelper::getFilesInDir(string dirName)
 }
 
 #ifndef __ANDROID__
-#if defined(__linux__) || defined(__APPLE__)
+#if defined(__linux__) || defined(__FreeBSD__) || defined(__APPLE__)
 void FileSystemHelper::removeDir(std::string dirName)
 {
     const char *path = dirName.c_str();

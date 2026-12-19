@@ -33,7 +33,7 @@ public:
     std::string getInstallMgrDir();
 
 #ifndef __ANDROID__
-    #if defined(__linux__) || defined(__APPLE__)
+    #if defined(__linux__) || defined(__FreeBSD__) || defined(__APPLE__)
 
     // We started out with installMgr instead of InstallMgr (lowercase instead of uppercase first letter).
     // These methods are fixing this situation by renaming installMgr to InstallMgr, which is the default
@@ -64,7 +64,7 @@ private:
     int renameFile(std::string oldFileName, std::string newFileName);
 
 #ifndef __ANDROID__
-    #if defined(__linux__) || defined(__APPLE__)
+    #if defined(__linux__) || defined(__FreeBSD__) || defined(__APPLE__)
 
     void removeDir(std::string dirName);
 
